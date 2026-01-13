@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Toko Sukses Bersama Portfolio</title>
+    <link rel="stylesheet" href="assets/compiled/css/app.css">
+    <link rel="stylesheet" href="assets/compiled/css/app-dark.css">
+    <link rel="stylesheet" href="assets/compiled/css/iconly.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/extensions/chart.js/chart.umd.js"></script>
+    <script src="js/app-data.js"></script>
+    <script src="js/app-functions.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <div id="sidebar">
+            <div class="sidebar-wrapper active">
+                <div class="sidebar-header position-relative">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="logo">
+                            <a href="index.html">Sukses Bersama</a>
+                        </div>
+                        <div class="form-check form-switch fs-6">
+                            <input class="form-check-input me-0" type="checkbox" id="toggle-dark" style="cursor: pointer">
+                            <label class="form-check-label"></label>
+                        </div>
+                        <div class="sidebar-toggler x">
+                            <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-menu">
+                    <ul class="menu">
+                        <li class="sidebar-item">
+                            <a href="index.html" class="sidebar-link">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="inventory.html" class="sidebar-link">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Inventory</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="sales.html" class="sidebar-link">
+                                <i class="bi bi-receipt"></i>
+                                <span>Sales</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="pengeluaran.html" class="sidebar-link">
+                                <i class="bi bi-cash-stack"></i>
+                                <span>Expenses</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item active">
+                            <a href="reports.html" class="sidebar-link">
+                                <i class="bi bi-bar-chart"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="main">
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none">
+                    <i class="bi bi-justify fs-3"></i>
+                </a>
+            </header>
+            <div class="page-heading">
+                <div class="float-end">
+                    <div style="color:black; padding: 15px 50px 5px 50px; float:right; font-size:16px">
+                        Portfolio Demo - January 13, 2026
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <section class="row">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4>Monthly Sales Report</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="monthlySalesChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4>Product Category Distribution</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="categoryChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4>Sales vs Purchases</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="salesVsPurchasesChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4>Top Selling Products</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="topProductsChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4>Financial Summary</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Month</th>
+                                                        <th>Total Sales</th>
+                                                        <th>Total Purchases</th>
+                                                        <th>Profit</th>
+                                                        <th>Margin %</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>January 2026</td>
+                                                        <td>Rp 1,341,000</td>
+                                                        <td>Rp 1,050,000</td>
+                                                        <td>Rp 291,000</td>
+                                                        <td>21.7%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>December 2025</td>
+                                                        <td>Rp 1,280,000</td>
+                                                        <td>Rp 980,000</td>
+                                                        <td>Rp 300,000</td>
+                                                        <td>23.4%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>November 2025</td>
+                                                        <td>Rp 1,150,000</td>
+                                                        <td>Rp 850,000</td>
+                                                        <td>Rp 300,000</td>
+                                                        <td>26.1%</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+            <footer class="footer fixed">
+                <div class="footer clearfix mb-0 text-muted">
+                    <div class="float-start">
+                        <p>2026 &copy; Toko Sukses Bersama - Portfolio Demo</p>
+                    </div>
+                    <div class="float-end">
+                        <p>Built with <span class="text-danger"><i class="bi bi-heart"></i></span> by Developer</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/static/js/components/dark.js"></script>
+    <script src="assets/static/js/components/sidebar.js"></script>
+    <script>
+        // Initialize charts when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // Check if AppData is available
+                if (typeof AppData === 'undefined') {
+                    console.error('AppData not loaded');
+                    return;
+                }
+
+                // Monthly Sales Trend
+                const monthlyCtx = document.getElementById('monthlySalesChart');
+                if (monthlyCtx) {
+                    const financialData = AppData.getFinancialData();
+                    const monthlyChart = new Chart(monthlyCtx.getContext('2d'), {
+                        type: 'line',
+                        data: {
+                            labels: financialData.labels,
+                            datasets: [{
+                                label: 'Sales (Rp)',
+                                data: financialData.sales,
+                                borderColor: 'rgb(75, 192, 192)',
+                                tension: 0.1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Product Category Distribution
+                const categoryCtx = document.getElementById('categoryChart');
+                if (categoryCtx) {
+                    const categoryData = AppData.getCategoryData();
+                    const categoryChart = new Chart(categoryCtx.getContext('2d'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: categoryData.labels,
+                            datasets: [{
+                                data: categoryData.percentages,
+                                backgroundColor: categoryData.colors
+                            }]
+                        },
+                        options: {
+                            responsive: true
+                        }
+                    });
+                }
+
+                // Sales vs Purchases
+                const salesVsPurchasesCtx = document.getElementById('salesVsPurchasesChart');
+                if (salesVsPurchasesCtx) {
+                    const financialData = AppData.getFinancialData();
+                    const salesVsPurchasesChart = new Chart(salesVsPurchasesCtx.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: financialData.labels,
+                            datasets: [{
+                                label: 'Sales (Rp)',
+                                data: financialData.sales,
+                                backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1
+                            }, {
+                                label: 'Purchases (Rp)',
+                                data: financialData.sales.map(sale => Math.round(sale * 0.8)),
+                                backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                                borderColor: 'rgba(255, 99, 132, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Top Selling Products
+                const topProductsCtx = document.getElementById('topProductsChart');
+                if (topProductsCtx) {
+                    const topProductsChart = new Chart(topProductsCtx.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: ['Rice Premium', 'Coca Cola', 'Chicken Eggs', 'Milk', 'Bread'],
+                            datasets: [{
+                                label: 'Units Sold',
+                                data: [43, 39, 18, 18, 20],
+                                backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                                borderColor: 'rgba(75, 192, 192, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });
+                }
+
+                console.log('Reports charts initialized successfully');
+
+            } catch (error) {
+                console.error('Error initializing reports charts:', error);
+            }
+        });
+    </script>
+</body>
+</html>

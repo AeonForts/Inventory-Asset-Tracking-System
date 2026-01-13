@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses - Toko Sukses Bersama Portfolio</title>
+    <link rel="stylesheet" href="assets/compiled/css/app.css">
+    <link rel="stylesheet" href="assets/compiled/css/app-dark.css">
+    <link rel="stylesheet" href="assets/compiled/css/iconly.css">
+    <link rel="stylesheet" href="assets/extensions/select2/dist/css/select2.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/extensions/select2/dist/js/select2.min.js"></script>
+    <script src="assets/extensions/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <div id="sidebar">
+            <div class="sidebar-wrapper active">
+                <div class="sidebar-header position-relative">
+                    <div class="logo">
+                        <a href="index.html">Sukses Bersama</a>
+                    </div>
+                    <div class="form-check form-switch fs-6">
+                        <input class="form-check-input me-0" type="checkbox" id="toggle-dark" style="cursor: pointer">
+                        <label class="form-check-label"></label>
+                    </div>
+                    <div class="sidebar-toggler x">
+                        <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+                    </div>
+                </div>
+                <div class="sidebar-menu">
+                    <ul class="menu">
+                        <li class="sidebar-item">
+                            <a href="index.html" class="sidebar-link">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="inventory.html" class="sidebar-link">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Inventory</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="sales.html" class="sidebar-link">
+                                <i class="bi bi-receipt"></i>
+                                <span>Sales</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item active">
+                            <a href="pengeluaran.html" class="sidebar-link">
+                                <i class="bi bi-cash-stack"></i>
+                                <span>Expenses</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="reports.html" class="sidebar-link">
+                                <i class="bi bi-bar-chart"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="main">
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none">
+                    <i class="bi bi-justify fs-3"></i>
+                </a>
+            </header>
+            <div class="page-heading">
+                <div class="float-end">
+                    <div style="color:black; padding: 15px 50px 5px 50px; float:right; font-size:16px">
+                        Portfolio Demo - January 13, 2026
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <section class="row">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4>Riwayat Biaya Kebutuhan</h4>
+                                        <div class="card-tools">
+                                            <button class="btn btn-success" onclick="alert('Demo: Add new expense functionality - Opens modal to create new expense')">Tambah Pengeluaran</button>
+                                            <button class="btn btn-primary" onclick="alert('Demo: Show expense chart functionality - Opens chart modal with expense analytics')">Tampilkan Grafik</button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Date filter inputs -->
+                                        <div class="row align-items-end mb-3">
+                                            <div class="col-md-4">
+                                                <label for="startDate">Start Date:</label>
+                                                <input type="date" id="startDate" class="form-control">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="endDate">End Date:</label>
+                                                <input type="date" id="endDate" class="form-control">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <button id="filterButton" class="btn btn-secondary w-100">Filter</button>
+                                            </div>
+                                        </div>
+                                        <table class="table table-striped" id="pengeluaranTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th>Tanggal</th>
+                                                    <th>Total Biaya</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>2026-01-10</td>
+                                                    <td>Rp 150,000</td>
+                                                    <td>
+                                                        <a href="pengeluaran-detail.html?id=1" class="btn btn-sm btn-info">View</a>
+                                                        <button class="btn btn-sm btn-primary" onclick="alert('Demo: Print expense report functionality - Opens print dialog')">Print</button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
+                                                    <td>2026-01-09</td>
+                                                    <td>Rp 200,000</td>
+                                                    <td>
+                                                        <a href="pengeluaran-detail.html?id=2" class="btn btn-sm btn-info">View</a>
+                                                        <button class="btn btn-sm btn-primary" onclick="alert('Demo: Print expense report functionality - Opens print dialog')">Print</button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>3</td>
+                                                    <td>2026-01-08</td>
+                                                    <td>Rp 75,000</td>
+                                                    <td>
+                                                        <a href="pengeluaran-detail.html?id=3" class="btn btn-sm btn-info">View</a>
+                                                        <button class="btn btn-sm btn-primary" onclick="alert('Demo: Print expense report functionality - Opens print dialog')">Print</button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="footer fixed">
+                <div class="footer clearfix mb-0 text-muted">
+                    <div class="float-start">
+                        <p>2026 &copy; Toko Sukses Bersama - Portfolio Demo</p>
+                    </div>
+                    <div class="float-end">
+                        <p>Built with <span class="text-danger"><i class="bi bi-heart"></i></span> by Developer</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/static/js/components/dark.js"></script>
+    <script src="assets/static/js/components/sidebar.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#pengeluaranTable').DataTable();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales - Toko Sukses Bersama Portfolio</title>
+    <link rel="stylesheet" href="assets/compiled/css/app.css">
+    <link rel="stylesheet" href="assets/compiled/css/app-dark.css">
+    <link rel="stylesheet" href="assets/compiled/css/iconly.css">
+    <link rel="stylesheet" href="assets/extensions/select2/dist/css/select2.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/extensions/select2/dist/js/select2.min.js"></script>
+    <script src="assets/extensions/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="assets/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <div id="sidebar">
+            <div class="sidebar-wrapper active">
+                <div class="sidebar-header position-relative">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="logo">
+                            <a href="index.html">Sukses Bersama</a>
+                        </div>
+                        <div class="form-check form-switch fs-6">
+                            <input class="form-check-input me-0" type="checkbox" id="toggle-dark" style="cursor: pointer">
+                            <label class="form-check-label"></label>
+                        </div>
+                        <div class="sidebar-toggler x">
+                            <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-menu">
+                    <ul class="menu">
+                        <li class="sidebar-item">
+                            <a href="index.html" class="sidebar-link">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="inventory.html" class="sidebar-link">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Inventory</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item active">
+                            <a href="sales.html" class="sidebar-link">
+                                <i class="bi bi-receipt"></i>
+                                <span>Sales</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="pengeluaran.html" class="sidebar-link">
+                                <i class="bi bi-cash-stack"></i>
+                                <span>Expenses</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a href="reports.html" class="sidebar-link">
+                                <i class="bi bi-bar-chart"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="main">
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none">
+                    <i class="bi bi-justify fs-3"></i>
+                </a>
+            </header>
+            <div class="page-heading">
+                <div class="float-end">
+                    <div style="color:black; padding: 15px 50px 5px 50px; float:right; font-size:16px">
+                        Portfolio Demo - January 13, 2026
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <section class="row">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4>Riwayat Penjualan</h4>
+                                        <div class="card-tools">
+                                            <button class="btn btn-success" onclick="alert('Demo: Add new sale functionality - Opens modal to create new transaction')">Tambah Penjualan</button>
+                                            <button class="btn btn-primary" onclick="alert('Demo: Show chart functionality - Opens chart modal with sales analytics')">Tampilkan Grafik</button>
+                                            <a href="piutang.html" class="btn btn-warning">Daftar Piutang</a>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Date filter inputs -->
+                                        <div class="row align-items-end mb-3">
+                                            <div class="col-md-4">
+                                                <label for="startDate">Tanggal Mulai:</label>
+                                                <input type="date" id="startDate" class="form-control">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="endDate">Tanggal Selesai:</label>
+                                                <input type="date" id="endDate" class="form-control">
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button id="filterButton" class="btn btn-secondary w-100" onclick="alert('Demo: Filter functionality - Would filter table by selected date range')">Filter</button>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button id="resetFilterButton" class="btn btn-danger w-100" onclick="alert('Demo: Reset filter functionality - Would show all records')">Reset</button>
+                                            </div>
+                                        </div>
+                                        <table class="table table-striped" id="salesTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>No</th>
+                                                    <th>Tanggal</th>
+                                                    <th>Barang</th>
+                                                    <th>Total Barang Keluar</th>
+                                                    <th>Total Penjualan</th>
+                                                    <th>Status</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>2026-01-10</td>
+                                                    <td>Rice Premium, Coca Cola 1.5L</td>
+                                                    <td>5</td>
+                                                    <td>Rp 48,000</td>
+                                                    <td><span class="badge bg-success">Lunas</span></td>
+                                                    <td>
+                                                        <a href="sales-detail.html" class="btn btn-sm btn-info">View</a>
+                                                        <button class="btn btn-sm btn-primary" onclick="window.open('nota.html', '_blank')">Print</button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
+                                                    <td>2026-01-10</td>
+                                                    <td>Chicken Eggs, Milk 1L</td>
+                                                    <td>4</td>
+                                                    <td>Rp 70,000</td>
+                                                    <td><span class="badge bg-success">Lunas</span></td>
+                                                    <td>
+                                                        <a href="sales-detail.html" class="btn btn-sm btn-info">View</a>
+                                                        <button class="btn btn-sm btn-primary" onclick="window.open('nota.html', '_blank')">Print</button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>3</td>
+                                                    <td>2026-01-11</td>
+                                                    <td>Bread White, Coca Cola 1.5L</td>
+                                                    <td>12</td>
+                                                    <td>Rp 66,000</td>
+                                                    <td><span class="badge bg-warning">Piutang</span></td>
+                                                    <td>
+                                                        <a href="sales-detail.html" class="btn btn-sm btn-info">View</a>
+                                                        <button class="btn btn-sm btn-primary" onclick="window.open('nota.html', '_blank')">Print</button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>4</td>
+                                                    <td>2026-01-12</td>
+                                                    <td>Rice Premium, Milk 1L, Bread White</td>
+                                                    <td>13</td>
+                                                    <td>Rp 106,000</td>
+                                                    <td><span class="badge bg-success">Lunas</span></td>
+                                                    <td>
+                                                        <a href="sales-detail.html" class="btn btn-sm btn-info">View</a>
+                                                        <button class="btn btn-sm btn-primary" onclick="window.open('nota.html', '_blank')">Print</button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>5</td>
+                                                    <td>2026-01-12</td>
+                                                    <td>Chicken Eggs, Coca Cola 1.5L</td>
+                                                    <td>3</td>
+                                                    <td>Rp 41,000</td>
+                                                    <td><span class="badge bg-success">Lunas</span></td>
+                                                    <td>
+                                                        <a href="sales-detail.html" class="btn btn-sm btn-info">View</a>
+                                                        <button class="btn btn-sm btn-primary" onclick="window.open('nota.html', '_blank')">Print</button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>6</td>
+                                                    <td>2026-01-13</td>
+                                                    <td>Cooking Oil, Sugar</td>
+                                                    <td>5</td>
+                                                    <td>Rp 75,000</td>
+                                                    <td><span class="badge bg-success">Lunas</span></td>
+                                                    <td>
+                                                        <a href="sales-detail.html" class="btn btn-sm btn-info">View</a>
+                                                        <button class="btn btn-sm btn-primary" onclick="alert('Demo: Print receipt functionality - Opens print dialog')">Print</button>
+                                                    </td>
+                                                </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="footer fixed">
+                <div class="footer clearfix mb-0 text-muted">
+                    <div class="float-start">
+                        <p>2026 &copy; Toko Sukses Bersama - Portfolio Demo</p>
+                    </div>
+                    <div class="float-end">
+                        <p>Built with <span class="text-danger"><i class="bi bi-heart"></i></span> by Developer</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/static/js/components/dark.js"></script>
+    <script src="assets/static/js/components/sidebar.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#salesTable').DataTable();
+        });
+    </script>
+</body>
+</html>
